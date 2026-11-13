@@ -14,6 +14,13 @@
   <a href="docs/measurement.md">Measurement</a>
 </p>
 
+<p align="center">
+  <img src="docs/media/gt_error_frame.png" alt="Raw D435 depth cloud coloured by ground truth, seen from the side: red points lie behind the glass, green marks the true glass surface" width="640"><br>
+  <sub>Raw D435 depth of one <a href="https://github.com/Shreeyak/cleargrasp">ClearGrasp</a> test scene (Sajjan et al., ICRA 2020, Apache-2.0), coloured by ground truth: red = wrong (reads the table behind the glass).</sub>
+</p>
+
+<p align="center"><a href="https://github.com/limit-case/ros2">limit_case_ros2</a>: the ROS 2 node built on these findings.</p>
+
 ---
 
 ## At a glance
