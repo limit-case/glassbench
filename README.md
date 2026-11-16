@@ -19,7 +19,7 @@
   <sub>Raw D435 depth of one <a href="https://github.com/Shreeyak/cleargrasp">ClearGrasp</a> test scene (Sajjan et al., ICRA 2020, Apache-2.0), coloured by ground truth: red = wrong (reads the table behind the glass).</sub>
 </p>
 
-<p align="center"><a href="https://github.com/limit-case/ros2">limit_case_ros2</a>: the ROS 2 node built on these findings.</p>
+<p align="center"><a href="https://github.com/limit-case/ros2">limit_case_ros2</a>: the ROS 2 node built on these findings. Project page: <a href="https://limitcase.tech/glassbench">limitcase.tech/glassbench</a>.</p>
 
 ---
 
@@ -29,7 +29,7 @@
 |:---:|:---:|:---:|:---:|
 | **4,510** | **5** | **8.6% to 65.6%** | **at least 99.8%** |
 
-Raw sensor depth on the transparent-object mask, GT-valid pixels, 5% tolerance, pooled over pixels. The five sets are ClearGrasp real images (RealSense D415, D435 test, D435 val) and TransCG real images (RealSense D435, Intel L515).
+Raw sensor depth on the transparent-object mask, GT-valid pixels, 5% tolerance, pooled over pixels. The five sets are ClearGrasp real images (RealSense D415, D435 test, D435 val) and TransCG real images (RealSense D435, Intel L515), 2,175 and 2,049 views from TransCG scenes 1 to 10 (TransCG is CC BY-NC-SA 4.0, non-commercial; see [Licences](#licences)).
 
 ## See it
 
@@ -50,7 +50,7 @@ A depth camera can fail loudly or quietly. On ClearGrasp D415 images, 62.5% of g
 
 The wrong readings are not scattered noise. In every set at least 99.8% of them read farther than the ground truth, by a median of 3.5 to 6.2 cm: the sensor measures the surface behind the glass.
 
-Existing models do not fix this in general. DFNet lowers the wrong share on TransCG D435 test scenes from 13.2% to 6.2%, and raises it on ClearGrasp D415 from 13.8% to 39.0%. An RGB-only mask network covers 91.5% to 99.3% of the wrong pixels on ClearGrasp, but its predicted masks are 1.5 to 2.6 times the true area.
+Existing models do not fix this in general. DFNet lowers the wrong share from 13.2% to 6.2% on the 91 TransCG D435 views from test scenes 5, 7 and 8 (across all 2,175 TransCG D435 views the raw wrong share is 8.6%), and raises it on ClearGrasp D415 from 13.8% to 39.0%. An RGB-only mask network covers 91.5% to 99.3% of the wrong pixels on ClearGrasp, but its predicted masks are 1.5 to 2.6 times the true area.
 
 The open sample comes from a larger generator that is calibrated per camera against held-out real captures, and can be re-calibrated for a new camera and object set.
 
