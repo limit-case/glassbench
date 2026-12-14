@@ -318,12 +318,6 @@ RGB only, trained on synthetic data; run on ClearGrasp real RGB. *Flag recall* =
 
 The predicted mask is much larger than the GT mask (area ratio above), which inflates recall; the IoU and the share of correct pixels flagged show the cost.
 
-### Figures
-
-`media/figures/models/models_comparison.png` shows, for the Figure 1 image (L515 scene2/148) and the alt image (d415 000000075): RGB, raw sensor, Model A (global and local alignment) and Model B bucket maps (5%); per-image versions are `media/figures/models/figure1_models.png` and `media/figures/models/figure1_alt_models.png`.
-
-![Models](media/figures/models/models_comparison.png)
-
 ### Finding
 
 Existing models do not fix the see-through failure; they mostly trade it for another error. DFNet (RGB + raw depth) does fix the case it was built for, TransCG D435 test scenes (wrong 13.2% -> 6.2%), but on the L515 it inherits 76.6% of the raw sensor's wrong pixels (98.1% of them still too far), and on ClearGrasp, out of domain, it fills missing pixels while raising the wrong share (d415 13.8% -> 39.0%, d435 test 16.2% -> 31.7%, d435 val 30.9% -> 53.5%) against a non-mask error floor of only 1.8-4.2%: it turns a missing return into a confident error on glass.
@@ -398,12 +392,10 @@ Non-mask control, 5% tolerance:
 
 ### Figures
 
-- `media/figures/synth/real_vs_synth_d415.png` and `media/figures/synth/real_vs_synth_l515.png`: a real example above a synthetic scene chosen as the one whose in-mask bucket mix is closest to the real example (it is matched on statistics, not on scene content, and the d415 match is loose).
+- `media/figures/synth/real_vs_synth_d415.png`: a real example above a synthetic scene chosen as the one whose in-mask bucket mix is closest to the real example (it is matched on statistics, not on scene content, and the d415 match is loose).
 - `media/figures/synth/example_*.png`: four examples per sensor model (two D415-like, two D435-like, four ToF).
 
 ![Real vs synthetic d415](media/figures/synth/real_vs_synth_d415.png)
-
-![Real vs synthetic l515](media/figures/synth/real_vs_synth_l515.png)
 
 ### Finding
 
@@ -509,10 +501,7 @@ Calibration improved the held-out match on all three held-out sets: loss 88.9 ->
 
 ## Figures
 
-- `media/figures/figure1.png`: the clearest see-through failure (L515/TransCG): large confidently wrong region inside the glass, little missing.
 - `media/figures/figure1_alt.png`: a stereo (d415) case where the glass mostly goes missing, for contrast.
 - `media/figures/error_maps/` and `media/figures/cg_d435_outliers/`: additional examples.
-
-![Figure 1](media/figures/figure1.png)
 
 ![Figure 1 alt](media/figures/figure1_alt.png)

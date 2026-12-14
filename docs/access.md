@@ -53,7 +53,7 @@ The request is a public GitHub issue, so describe the need at a level you are co
 | Documentation, result files in `data/`, and figures made from our own renders | CC BY 4.0 |
 | ClearGrasp data, models and code | Apache-2.0 |
 | TransCG data, code and DFNet checkpoint | CC BY-NC-SA 4.0. **Not redistributed here.** Research use only, with attribution to Fang et al., RA-L 2022. |
-| Figures that show TransCG frames or maps derived from them | Follow the TransCG terms: CC BY-NC-SA 4.0, research use only. In this repository: `docs/media/figures/figure1.png`, `docs/media/figures/error_maps/TransCG_*`, `docs/media/figures/models/*` and `docs/media/figures/synth/real_vs_synth_l515.png`. |
+| Figures that show TransCG frames or maps derived from them | Follow the TransCG terms: CC BY-NC-SA 4.0, research use only. This repository contains none; for TransCG we publish pooled numbers only. |
 | Figures that show ClearGrasp frames | Apache-2.0 |
 
 The result files in `data/` are aggregate statistics computed from the source datasets. Rows for TransCG are derived from TransCG; if your use of them would not be allowed under the TransCG terms, do not use those rows.

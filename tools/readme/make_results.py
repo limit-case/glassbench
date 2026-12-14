@@ -158,10 +158,6 @@ def models_section(A):
              "Flagged returned px that are wrong %"], rows))
     A("\nThe predicted mask is much larger than the GT mask (area ratio above), which inflates recall; the IoU and the share of correct pixels flagged show the cost.\n")
 
-    A("### Figures\n")
-    A("`media/figures/models/models_comparison.png` shows, for the Figure 1 image (L515 scene2/148) and the alt image (d415 000000075): RGB, raw sensor, Model A (global and local alignment) and Model B bucket maps "
-      "(5%); per-image versions are `media/figures/models/figure1_models.png` and `media/figures/models/figure1_alt_models.png`.\n")
-    A("![Models](media/figures/models/models_comparison.png)\n")
 
     # finding, numbers pulled from the tables above
     g = lambda m, c, k="wrong", tol="rel5%": float(S[m, c, "mask", tol][k])
@@ -275,9 +271,9 @@ def sim_section(A):
       "while real glass and plastic scatter, retroreflect and sometimes absorb NIR so a substantial share of real returns comes from the object itself; the model also has no multipath, absorption or thickness. "
       "Both sets of scenes are also simpler than real ones (flat table, little clutter, only nine object shapes).\n")
     A("### Figures\n")
-    A("- `media/figures/synth/real_vs_synth_d415.png` and `media/figures/synth/real_vs_synth_l515.png`: a real example above a synthetic scene chosen as the one whose in-mask bucket mix is closest to the real example (it is matched on statistics, not on scene content, and the d415 match is loose).\n"
+    A("- `media/figures/synth/real_vs_synth_d415.png`: a real example above a synthetic scene chosen as the one whose in-mask bucket mix is closest to the real example (it is matched on statistics, not on scene content, and the d415 match is loose).\n"
       "- `media/figures/synth/example_*.png`: four examples per sensor model (two D415-like, two D435-like, four ToF).\n")
-    A("![Real vs synthetic d415](media/figures/synth/real_vs_synth_d415.png)\n\n![Real vs synthetic l515](media/figures/synth/real_vs_synth_l515.png)\n")
+    A("![Real vs synthetic d415](media/figures/synth/real_vs_synth_d415.png)\n")
     A("### Finding\n")
     A(f"A physically based simulation reproduces the *kind* of failure, but not its proportions. Without any painted-on failure, glass makes both simulated sensors confidently wrong, almost always too far (at least "
       f"{fmt(min(m(sim[v],'wrong_far_share') for v in sim))}% of wrong pixels), by a median of about {f(G[sim['d415'],'mask','rel5%'],'err_cm_med')}-{f(G[sim['l515'],'mask','rel5%'],'err_cm_med')} cm, while opaque twins and non-glass pixels stay about "
@@ -569,12 +565,11 @@ def main():
       "- The mask-segmentation network over-predicts the transparent mask (predicted area is 1.5-2.6x the GT area), which inflates flag recall; "
       "it was trained on synthetic data only, so ClearGrasp real images are out of domain for it.\n")
 
-    if os.path.exists(paths.FIGURES + "/figure1.png"):
+    if os.path.exists(paths.FIGURES + "/figure1_alt.png"):
         A("## Figures\n")
-        A("- `media/figures/figure1.png`: the clearest see-through failure (L515/TransCG): large confidently wrong region inside the glass, little missing.\n"
-          "- `media/figures/figure1_alt.png`: a stereo (d415) case where the glass mostly goes missing, for contrast.\n"
+        A("- `media/figures/figure1_alt.png`: a stereo (d415) case where the glass mostly goes missing, for contrast.\n"
           "- `media/figures/error_maps/` and `media/figures/cg_d435_outliers/`: additional examples.\n")
-        A("![Figure 1](media/figures/figure1.png)\n\n![Figure 1 alt](media/figures/figure1_alt.png)\n")
+        A("![Figure 1 alt](media/figures/figure1_alt.png)\n")
 
     open(os.path.join(paths.ROOT, "docs", "results.md"), "w").write("\n".join(L))
 

@@ -48,9 +48,9 @@ Raw sensor depth on the transparent-object mask, GT-valid pixels, 5% tolerance, 
 
 ## See it
 
-![Figure 1: TransCG L515, 5% tolerance](docs/media/figures/figure1.png)
+![Figure 1: ClearGrasp D415, 5% tolerance](docs/media/figures/figure1_alt.png)
 
-*Figure 1. One TransCG L515 view. Inside the transparent-object mask the sensor returns a depth almost everywhere, and most of it is wrong. Green is correct, red is confidently wrong. Derived from a TransCG frame; it follows the TransCG terms (CC BY-NC-SA 4.0).*
+*Figure 1. One ClearGrasp D415 test image. On this stereo camera most of the glass comes back missing (grey), which a planner can at least see; a few pixels return a confident, wrong depth (red). The image at the top shows the other failure, wrong depth on the glass. ClearGrasp data (Sajjan et al., ICRA 2020), Apache-2.0.*
 
 Load the open sample and print its three-bucket table:
 
