@@ -128,7 +128,7 @@ Same as `three_bucket_summary.csv` after the per-image plane + scale bias correc
 
 ### `data/three_bucket_per_image.csv`
 
-Three-bucket pixel counts per image, region and tolerance.
+Three-bucket pixel counts per image, region and tolerance. ClearGrasp only: TransCG is released as pooled numbers only (CC BY-NC-SA 4.0).
 
 | Field | Description |
 |---|---|
@@ -144,7 +144,7 @@ Three-bucket pixel counts per image, region and tolerance.
 
 ### `data/three_bucket_per_image_erode3.csv`
 
-Per-image counts with the mask eroded by 3 px.
+Per-image counts with the mask eroded by 3 px. ClearGrasp only.
 
 | Field | Description |
 |---|---|
@@ -160,7 +160,7 @@ Per-image counts with the mask eroded by 3 px.
 
 ### `data/three_bucket_per_image_erode5.csv`
 
-Per-image counts with the mask eroded by 5 px.
+Per-image counts with the mask eroded by 5 px. ClearGrasp only.
 
 | Field | Description |
 |---|---|
@@ -176,7 +176,7 @@ Per-image counts with the mask eroded by 5 px.
 
 ### `data/three_bucket_per_image_biascorrect.csv`
 
-Per-image counts after bias correction.
+Per-image counts after bias correction. ClearGrasp only.
 
 | Field | Description |
 |---|---|

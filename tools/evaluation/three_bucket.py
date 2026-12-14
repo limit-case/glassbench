@@ -133,10 +133,16 @@ def main():
                 params.append(prm)
             for tol, h in hists.items():
                 diff_hist[label, tol] = diff_hist.get((label, tol), 0) + h
-    with open(out_per_image, "w", newline="") as f:
-        w = csv.DictWriter(f, FIELDS)
-        w.writeheader()
-        w.writerows(rows)
+    # TransCG is CC BY-NC-SA 4.0: its per-image rows stay in a local, git-ignored file;
+    # only pooled TransCG numbers are released (the summary file below).
+    out_local = paths.data(f"local/three_bucket_per_image{suffix}_transcg.csv")
+    os.makedirs(os.path.dirname(out_local), exist_ok=True)
+    for path, keep in ((out_per_image, lambda r: not r["camera"].startswith("TransCG")),
+                       (out_local, lambda r: r["camera"].startswith("TransCG"))):
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, FIELDS)
+            w.writeheader()
+            w.writerows(r for r in rows if keep(r))
 
     summary = []
     keys = sorted({(r["camera"], r["region"], r["tol"]) for r in rows},

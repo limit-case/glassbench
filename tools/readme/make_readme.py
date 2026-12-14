@@ -36,6 +36,13 @@ txt = f"""<h1 align="center">GlassBench</h1>
   <a href="docs/measurement.md">Measurement</a>
 </p>
 
+<p align="center">
+  <img src="docs/media/gt_error_frame.png" alt="Raw D435 depth cloud coloured by ground truth, seen from the side: red points lie behind the glass, green marks the true glass surface" width="640"><br>
+  <sub>Raw D435 depth of one <a href="https://github.com/Shreeyak/cleargrasp">ClearGrasp</a> test scene (Sajjan et al., ICRA 2020, Apache-2.0), coloured by ground truth: red = wrong (reads the table behind the glass).</sub>
+</p>
+
+<p align="center"><a href="https://github.com/limit-case/ros2">limit_case_ros2</a>: the ROS 2 node built on these findings. Project page: <a href="https://limitcase.tech/glassbench">limitcase.tech/glassbench</a>.</p>
+
 ---
 
 ## At a glance
@@ -44,7 +51,7 @@ txt = f"""<h1 align="center">GlassBench</h1>
 |:---:|:---:|:---:|:---:|
 | **{images}** | **{H['evaluation_sets']}** | **{low}% to {high}%** | **at least {far}%** |
 
-Raw sensor depth on the transparent-object mask, GT-valid pixels, 5% tolerance, pooled over pixels. The five sets are ClearGrasp real images (RealSense D415, D435 test, D435 val) and TransCG real images (RealSense D435, Intel L515).
+Raw sensor depth on the transparent-object mask, GT-valid pixels, 5% tolerance, pooled over pixels. The five sets are ClearGrasp real images (RealSense D415, D435 test, D435 val) and TransCG real images (RealSense D435, Intel L515), 2,175 and 2,049 views from TransCG scenes 1 to 10 (TransCG is CC BY-NC-SA 4.0, non-commercial; see [Licences](#licences)).
 
 ## See it
 
@@ -65,7 +72,7 @@ A depth camera can fail loudly or quietly. On ClearGrasp D415 images, {f1(d415['
 
 The wrong readings are not scattered noise. In every set at least {far}% of them read farther than the ground truth, by a median of {f1(H['error_cm_median_min'])} to {f1(H['error_cm_median_max'])} cm: the sensor measures the surface behind the glass.
 
-Existing models do not fix this in general. DFNet lowers the wrong share on TransCG D435 test scenes from {f1(tc['raw'])}% to {f1(tc['dfnet'])}%, and raises it on ClearGrasp D415 from {f1(cg['raw'])}% to {f1(cg['dfnet'])}%. An RGB-only mask network covers {f1(M['flag_recall_all_wrong_pct_min'])}% to {f1(M['flag_recall_all_wrong_pct_max'])}% of the wrong pixels on ClearGrasp, but its predicted masks are {f1(M['predicted_mask_area_vs_gt_pct_min'] / 100)} to {f1(M['predicted_mask_area_vs_gt_pct_max'] / 100)} times the true area.
+Existing models do not fix this in general. DFNet lowers the wrong share from {f1(tc['raw'])}% to {f1(tc['dfnet'])}% on the 91 TransCG D435 views from test scenes 5, 7 and 8 (across all 2,175 TransCG D435 views the raw wrong share is 8.6%), and raises it on ClearGrasp D415 from {f1(cg['raw'])}% to {f1(cg['dfnet'])}%. An RGB-only mask network covers {f1(M['flag_recall_all_wrong_pct_min'])}% to {f1(M['flag_recall_all_wrong_pct_max'])}% of the wrong pixels on ClearGrasp, but its predicted masks are {f1(M['predicted_mask_area_vs_gt_pct_min'] / 100)} to {f1(M['predicted_mask_area_vs_gt_pct_max'] / 100)} times the true area.
 
 The open sample comes from a larger generator that is calibrated per camera against held-out real captures, and can be re-calibrated for a new camera and object set.
 
@@ -119,7 +126,7 @@ This benchmark measures other people's captures. We thank the authors of [ClearG
 ---
 
 <p align="center">
-  <a href="https://github.com/limit-case"><strong>Limit Case</strong></a><br>
+  <a href="https://limitcase.tech"><strong>Limit Case</strong></a><br>
   <a href="https://github.com/limit-case/glassbench">GitHub</a>
 </p>
 """

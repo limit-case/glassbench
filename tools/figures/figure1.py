@@ -20,11 +20,15 @@ TOL = 0.05
 
 def per_image(cam):
     out = []
-    with open(paths.data("three_bucket_per_image.csv")) as f:
-        for r in csv.DictReader(f):
-            if r["camera"] == cam and r["region"] == "mask" and r["tol"] == "rel5%" and int(r["n"]):
-                n = int(r["n"])
-                out.append(dict(id=r["id"], n=n, **{k: int(r[k]) / n for k in ("missing", "correct", "wrong")}))
+    # TransCG rows live in data/local/ (git-ignored, CC BY-NC-SA 4.0); ClearGrasp rows are released.
+    for name in ("three_bucket_per_image.csv", "local/three_bucket_per_image_transcg.csv"):
+        if not os.path.exists(paths.data(name)):
+            continue
+        with open(paths.data(name)) as f:
+            for r in csv.DictReader(f):
+                if r["camera"] == cam and r["region"] == "mask" and r["tol"] == "rel5%" and int(r["n"]):
+                    n = int(r["n"])
+                    out.append(dict(id=r["id"], n=n, **{k: int(r[k]) / n for k in ("missing", "correct", "wrong")}))
     return out
 
 

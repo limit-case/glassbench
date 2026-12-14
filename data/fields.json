@@ -374,7 +374,7 @@
       ]
     },
     "data/three_bucket_per_image.csv": {
-      "description": "Three-bucket pixel counts per image, region and tolerance.",
+      "description": "Three-bucket pixel counts per image, region and tolerance. ClearGrasp only: TransCG is released as pooled numbers only (CC BY-NC-SA 4.0).",
       "fields": [
         {
           "name": "camera",
@@ -415,7 +415,7 @@
       ]
     },
     "data/three_bucket_per_image_erode3.csv": {
-      "description": "Per-image counts with the mask eroded by 3 px.",
+      "description": "Per-image counts with the mask eroded by 3 px. ClearGrasp only.",
       "fields": [
         {
           "name": "camera",
@@ -456,7 +456,7 @@
       ]
     },
     "data/three_bucket_per_image_erode5.csv": {
-      "description": "Per-image counts with the mask eroded by 5 px.",
+      "description": "Per-image counts with the mask eroded by 5 px. ClearGrasp only.",
       "fields": [
         {
           "name": "camera",
@@ -497,7 +497,7 @@
       ]
     },
     "data/three_bucket_per_image_biascorrect.csv": {
-      "description": "Per-image counts after bias correction.",
+      "description": "Per-image counts after bias correction. ClearGrasp only.",
       "fields": [
         {
           "name": "camera",

@@ -31,3 +31,10 @@ report/
 *.pem
 credentials*.json
 id_rsa*
+
+# TransCG (CC BY-NC-SA 4.0): per-image rows and figures made from TransCG frames stay local
+data/local/
+docs/media/figures/figure1.png
+docs/media/figures/error_maps/TransCG_*
+docs/media/figures/models/
+docs/media/figures/synth/real_vs_synth_l515.png
